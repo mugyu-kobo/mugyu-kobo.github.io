@@ -1,0 +1,22 @@
+'use strict';
+const DEMO_STAGES = 5;
+Object.keys(KEY).forEach((k) => { KEY[k] = 'mgdemo-' + KEY[k].replace(/^mugyu-/, ''); });
+const DEMO_SHEETS = ['cats', 'puyo', 'puyoHappy', 'puyoWorried', 'puyoSleep', 'enemies', 'enemies2', 'enemiesHurt', 'enemies2Hurt',
+  'bosses', 'bossesHurt', 'worldEnemiesA', 'worldEnemiesAHurt', 'gimmicks', 'fx', 'f_white', 'f_black', 'f_mike'];
+Object.keys(SHEETS).forEach((k) => { if (DEMO_SHEETS.indexOf(k) < 0) delete SHEETS[k]; });
+['white', 'black', 'mike'].forEach((id) => { SHEETS['f_' + id].src = 'faces_' + id + '.webp'; });
+Assets.files = { icons1: 'icons_home.webp', icons2: 'icons_menu.webp', logo: 'logo.webp', bg1: 'battle_bg_1.jpg' };
+SE.init = function () { const v = Store.get(KEY.se, 1); this.on = !(v === 0 || v === '0' || v === false); };
+Bgm.on = false;
+['init', 'play', 'jingle', 'apply', 'kick', 'stopJingle'].forEach((k) => { Bgm[k] = function () { /* 体験版では鳴らさない */ }; });
+Bgm.toggle = () => false;
+Native.ad = () => Promise.resolve(false);
+Native.adAvailable = () => false;
+Native.iap = () => false;
+Native.notify = () => false;
+Track.ev = () => { /* 何も送らない */ };
+S.event = () => null;
+S.team = () => ({ leader: 'white', a: 'black', b: 'mike' });
+Store.set(KEY.prologue, 1);
+Store.set(KEY.seen, 1);
+Store.set(KEY.gift, 1);

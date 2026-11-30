@@ -1,0 +1,40 @@
+/* ブラウザ体験版の画面（本編の index.html の CSS のあとに読む） */
+#screen-demo{background:#f3d9a8}
+#screen-demo .home-bg{filter:saturate(.95)}
+.dm-body{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:.45em;padding:.7em 1em 1em;overflow-y:auto;text-align:center}
+.dm-body>*{flex:none}
+.dm-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:.35em}
+.dm-lang{font:inherit;font-size:.68em;min-height:2.9em;padding:0 .9em;color:var(--ink);border:2px solid var(--ink);border-radius:99em;background:rgba(255,246,234,.92)}
+.dm-lang.on{background:var(--gold);font-weight:800}
+.dm-logo{width:92%;max-height:6.2em;object-fit:contain}
+.dm-badge{padding:.25em 1.1em;font-size:.85em;font-weight:800;color:#fff;background:var(--pink);border:3px solid var(--ink);border-radius:99em;text-shadow:0 1px 0 rgba(90,56,37,.7)}
+.dm-lead{margin:0;padding:.35em 1em;font-size:1em;font-weight:800;line-height:1.5;color:var(--ink);background:rgba(255,246,234,.9);border-radius:1em}
+.dm-lead.one{font-size:.95em}
+.dm-cats{display:flex;align-items:flex-end;justify-content:center;width:100%;gap:.2em}
+.dm-cat{width:5.6em;animation:dmBob 2.4s ease-in-out infinite}
+.dm-cat:nth-child(1){animation-delay:-.8s}.dm-cat:nth-child(3){animation-delay:-1.6s}
+.dm-cat.mid{width:7.2em}
+@keyframes dmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.35em)}}
+.dm-dots{display:flex;gap:.45em}
+.dm-dots i{display:grid;place-items:center;width:1.9em;height:1.9em;font-style:normal;font-size:.78em;font-weight:800;color:var(--ink);background:rgba(255,246,234,.92);border:2px solid var(--ink);border-radius:50%}
+.dm-dots i.on{background:var(--gold)}
+#dmBody>.btn{width:88%;text-decoration:none}
+.dm-free{font-size:.8em;font-weight:800;color:var(--ink);padding:.15em .9em;background:rgba(255,246,234,.9);border-radius:99em}
+.btn.dm-store{font-size:.86em}
+.btn.dm-big b{font-size:1.15em}
+.btn.dm-big{padding:.75em .8em}
+.dm-note{margin:0;font-size:.66em;line-height:1.55;color:var(--ink);padding:.4em .9em;background:rgba(255,246,234,.9);border-radius:.9em}
+.dm-endt{font-size:2em;color:#ffe36a}
+.dm-card{width:92%;padding:.7em 1em;text-align:left}
+.dm-card ul{margin:.35em 0 0;padding:0;list-style:none;font-size:.88em;line-height:1.75}
+.dm-card li::before{content:"🐾 "}
+.dm-row{display:grid;grid-template-columns:1fr 1fr;gap:.6em;width:88%}
+.dm-row .btn{font-size:.86em}
+.dm-lv{width:100%;padding:.45em .6em;font-size:.85em;font-weight:800;color:#2b7a4b;background:#e4f8e9;border:2px solid #46b866;border-radius:.9em}
+/* 体験版では使わないもの */
+#pmBgm,#helpStory,#modal-pause .pm-skc{display:none!important}
+#modal-pause .pm-snd{display:block;width:100%}
+#modal-pause .pm-snd .btn{width:100%}
+/* 盤面のわくの横が、わくの線のぶんだけ足りず、右の列が欠けていたのを直す */
+.board-wrap{padding-left:.2em;padding-right:.2em}
+@media (prefers-reduced-motion:reduce){.dm-cat{animation:none}}
